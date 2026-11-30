@@ -1,4 +1,4 @@
-"""Command line: python -m optbench <command> ...
+"""Command line: python -m jev4net <command> ...
 
   list                                   tasks and their decision modes
   run      --task NAME --model M [...]   one task, one model (all variant flags available)
@@ -257,7 +257,7 @@ def cmd_report(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="optbench", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(prog="jev4net", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("list")

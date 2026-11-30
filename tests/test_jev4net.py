@@ -9,10 +9,10 @@ import random
 
 import pytest
 
-from optbench import client as C
-from optbench import core, problems, report
-from optbench.problems.design import parse_sndlib
-from optbench.refs import reference_for
+from jev4net import client as C
+from jev4net import core, problems, report
+from jev4net.problems.design import parse_sndlib
+from jev4net.refs import reference_for
 
 SMALL = {
     "te_paths": {"n_demands": 8, "max_nodes": 14},

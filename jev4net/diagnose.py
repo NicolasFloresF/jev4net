@@ -17,7 +17,7 @@ For every constructive task (argmax runs) this module
 * computes, per model, the **departure rate** (share of non-forced steps whose choice differs from
   greedy) and ``kappa_model``, the gap above greedy per departure implied by the recorded runs.
 
-Set ``OPTBENCH_KAPPA_ALTS=k`` to sample k alternatives per step instead of all (default 0 = all).
+Set ``JEV4NET_KAPPA_ALTS=k`` to sample k alternatives per step instead of all (default 0 = all).
 Results are cached per task in ``_diagnostics.json`` and recomputed only when results change.
 """
 
@@ -33,7 +33,7 @@ from . import report, runner
 from .core import gap
 
 DIAG_VERSION = 2  # bump when the cached _diagnostics.json gains fields
-KAPPA_ALTS = int(os.environ.get("OPTBENCH_KAPPA_ALTS", "0"))  # 0 = every alternative (exact)
+KAPPA_ALTS = int(os.environ.get("JEV4NET_KAPPA_ALTS", "0"))  # 0 = every alternative (exact)
 
 # Hand-coded structural traits (documented in README): interchangeable option labels, and whether
 # the harness hides/refuses infeasible options (so a default answer is always valid).

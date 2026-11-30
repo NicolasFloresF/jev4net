@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 
 import networkx as nx
 
-DATA_DIR = os.environ.get("OPTBENCH_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"))
+DATA_DIR = os.environ.get("JEV4NET_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"))
 REPETITA_DIR = os.path.join(DATA_DIR, "repetita")
 
 

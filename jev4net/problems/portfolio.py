@@ -1,7 +1,7 @@
 """O10 — Solver selection and O11 — instance hardness, on the benchmark's own network MILPs.
 
 The pool is built from the exact formulations of O1-O9 at several sizes (plus any MPS directory
-you add, e.g. SNDlib-MIPs or Distributional MIPLIB). ``optbench label`` solves every instance with
+you add, e.g. SNDlib-MIPs or Distributional MIPLIB). ``jev4net label`` solves every instance with
 each backend of the portfolio (HiGHS, CBC, SCIP, CP-SAT via OR-Tools; one thread, fixed time
 limit) and records runtimes; PAR10 counts an unsolved run as 10x the time limit.
 
@@ -146,7 +146,7 @@ def label_pool(time_limit_s: float = 60.0, backends: list[str] | None = None, ou
 def load_labels(path: str | None = None) -> list[dict]:
     path = path or LABELS
     if not os.path.exists(path):
-        raise FileNotFoundError(f"{path} missing - run `python -m optbench label` first")
+        raise FileNotFoundError(f"{path} missing - run `python -m jev4net label` first")
     rows = {}
     for l in open(path):
         r = json.loads(l)

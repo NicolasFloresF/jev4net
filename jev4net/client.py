@@ -28,7 +28,7 @@ from typing import Any
 
 DECISIONS_URL = "https://openrouter.ai/api/alpha/decisions"
 
-# Models known to answer yes/no (noul) questions only; `optbench check` refines this per run.
+# Models known to answer yes/no (noul) questions only; `jev4net check` refines this per run.
 NOUL_ONLY_PREFIXES = ("respan/",)
 
 
@@ -146,7 +146,7 @@ class DecisionsClient:
         if self._http is None:
             self._http = httpx.AsyncClient(timeout=timeout_s)
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json",
-                   "X-Title": "optbench"}
+                   "X-Title": "jev4net"}
         delay = 2.0
         last = ""
         for attempt in range(self.max_retries + 1):

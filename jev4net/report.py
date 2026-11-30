@@ -337,7 +337,7 @@ def write(root: str, rows: list[dict] | None = None) -> dict:
         "meta": ["model", "n", "accuracy", "balanced_accuracy", "macro_f1", "auroc", "brier", "logloss", "ece", "par10", "closed_gap",
                  "mae_levels", "qwk", "spearman", "cost_per_instance", "requests_over_32kb"],
     }
-    lines = ["# optbench report", "", "Gaps are relative to the best known solution (proven optimal unless the "
+    lines = ["# jev4net report", "", "Gaps are relative to the best known solution (proven optimal unless the "
              "`classical:exact` row has a positive gap). `classical:*` rows are the references for each task.", ""]
     by_tag = defaultdict(list)
     for r in rows:

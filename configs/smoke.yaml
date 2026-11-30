@@ -1,6 +1,6 @@
 # Offline smoke test: every problem, mode and variant with the mock models (no API key, no cost).
 #
-#   python -m optbench sweep configs/smoke.yaml
+#   python -m jev4net sweep configs/smoke.yaml
 #
 # mock/oracle must reach (about) zero gap, mock/greedy must equal classical:greedy, and
 # mock/random must sit near classical:random — that validates generators, references and scorers.
@@ -32,7 +32,7 @@ tasks:
   - {name: leo_association, args: {n_users: 3, n_epochs: 8}, mode: [constructive, selection]}
   - {name: design_selection, args: {max_nodes: 11}, encoding: [raw, assisted]}
   - {name: design_feasibility, args: {max_nodes: 11}, n: 6, encoding: [raw, assisted], shots: [0, 4]}
-  # O10/O11 use the bundled quick labels (5 s limit, testing only); real runs use `optbench label`
+  # O10/O11 use the bundled quick labels (5 s limit, testing only); real runs use `jev4net label`
   - {name: solver_selection, n: 10, args: {labels: data/portfolio_test/labels.jsonl}, encoding: [features, described], shots: [0, 5]}
   - {name: hardness, n: 10, args: {labels: data/portfolio_test/labels.jsonl}, sizes: [{label: ordinal, question: ordinal}, {label: binary, question: binary}]}
   - {name: aslib_selection, n: 10, args: {scenario: MIP-2016}, shots: [0, 5]}

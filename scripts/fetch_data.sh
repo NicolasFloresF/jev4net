@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the public data used by optbench.
+# Download the public data used by jev4net.
 #
 #   bash scripts/fetch_data.sh repetita     # REPETITA topologies + 5 traffic matrices each (GitHub, ~7 MB)
 #   bash scripts/fetch_data.sh aslib        # ASlib scenarios MIP-2016, SAT11-INDU, CSP-2010, MAXSAT12-PMS (GitHub)
@@ -7,7 +7,7 @@
 #
 # Optional data you add by hand (not reachable from every network):
 #   SNDlib native-format instances  -> data/sndlib/*.txt   (http://sndlib.zib.de; task arg sndlib_dir)
-#   SNDlib-MIPs / Distributional MIPLIB MPS files -> any folder, then `optbench label --mps-dir <folder>`
+#   SNDlib-MIPs / Distributional MIPLIB MPS files -> any folder, then `jev4net label --mps-dir <folder>`
 #   Starlink TLEs (CelesTrak GROUP=starlink, 3-line format) -> task arg tle_file for leo_association
 #   Azure Packing Trace 2020 VM types as CSV (columns core,memory) -> task arg vm_types_csv
 set -euo pipefail

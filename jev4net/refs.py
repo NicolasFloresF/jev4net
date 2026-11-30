@@ -14,7 +14,7 @@ import os
 
 from .topo import DATA_DIR
 
-REF_DIR = os.environ.get("OPTBENCH_REF_DIR", os.path.join(DATA_DIR, "cache", "refs"))
+REF_DIR = os.environ.get("JEV4NET_REF_DIR", os.path.join(DATA_DIR, "cache", "refs"))
 NOT_ACHIEVABLE = {"lp_bound", "lower_bound", "random", "random_feasible_rate", "ffd_offline_bound"}
 
 

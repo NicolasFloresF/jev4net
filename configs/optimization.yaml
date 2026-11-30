@@ -1,11 +1,11 @@
 # Optimization track: decision models on network & infrastructure optimization problems.
 #
-#   python -m optbench label --time-limit 60          # once: MILP pool + solver runtimes (O10/O11)
-#   python -m optbench prepare configs/optimization.yaml   # once: instances, exact optima, baselines
-#   python -m optbench estimate configs/optimization.yaml  # calls / tokens / cost before spending
-#   python -m optbench check configs/optimization.yaml     # which question types each model answers
-#   python -m optbench sweep configs/optimization.yaml     # everything; resumable
-#   python -m optbench report runs/optimization            # tables + figures (also run by sweep)
+#   python -m jev4net label --time-limit 60          # once: MILP pool + solver runtimes (O10/O11)
+#   python -m jev4net prepare configs/optimization.yaml   # once: instances, exact optima, baselines
+#   python -m jev4net estimate configs/optimization.yaml  # calls / tokens / cost before spending
+#   python -m jev4net check configs/optimization.yaml     # which question types each model answers
+#   python -m jev4net sweep configs/optimization.yaml     # everything; resumable
+#   python -m jev4net report runs/optimization            # tables + figures (also run by sweep)
 #
 # Variation axes
 #   mode      constructive (one decision per step) | selection (best of K) | meta (one decision)
@@ -151,7 +151,7 @@ tasks:
     encoding: [raw, assisted]
     shots: [0, 6]
 
-  # ------------------------------------------------------------------ O10 / O11 (needs `optbench label`)
+  # ------------------------------------------------------------------ O10 / O11 (needs `jev4net label`)
   - name: solver_selection
     n: 60
     encoding: [features, described]

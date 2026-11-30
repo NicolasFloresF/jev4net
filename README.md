@@ -1,4 +1,4 @@
-# optbench — decision models on network optimization problems
+# jev4net — decision models on network optimization problems
 
 The optimization track of the SystemOne evaluation (companion to the FCAPS benchmark `fmbench`).
 Decision models (TypeSafe Jev and the other models on OpenRouter's Decisions API) return a probability
@@ -36,7 +36,7 @@ width (`classical:greedy_beam3`) is the matching comparator.
 | O11 | `hardness` | score: runtime level (or noul: solved in time?) | same pool | measured runtime | majority, size rule, random forest |
 | O10a | `aslib_selection` | choice: algorithm | ASlib MIP-2016, SAT11-INDU | ASlib runs | SBS, random-forest regression |
 
-`python -m optbench list` prints the same table from the code.
+`python -m jev4net list` prints the same table from the code.
 
 ### Encodings
 
@@ -65,7 +65,7 @@ The tables and figures are rebuilt from the records alone, without an API key:
 uv sync                                  # exact versions from uv.lock
 bash scripts/fetch_data.sh all           # REPETITA and ASlib at the pinned commits
 tar xzf runs-optimization.tgz            # from the release
-uv run python -m optbench report runs/optimization
+uv run python -m jev4net report runs/optimization
 ```
 
 Solver labels (`data/portfolio/labels.jsonl`) and MILP references (`data/cache/refs/`) are kept in git,
@@ -78,22 +78,22 @@ uv sync                                 # or: pip install -e ".[dev]"
 bash scripts/fetch_data.sh all          # REPETITA + ASlib
 python -m pytest -q tests               # 21 offline checks (about 5 s)
 
-python -m optbench sweep configs/smoke.yaml      # every task and variant with mock models, no key needed
-python -m optbench report runs/smoke
+python -m jev4net sweep configs/smoke.yaml      # every task and variant with mock models, no key needed
+python -m jev4net report runs/smoke
 
 export OPENROUTER_API_KEY=sk-or-...
-python -m optbench preview --task te_paths --model typesafe/jev-1.14 --encoding assisted   # exact request
-python -m optbench run --task te_paths --model typesafe/jev-1.14 --n 5                     # one task
+python -m jev4net preview --task te_paths --model typesafe/jev-1.14 --encoding assisted   # exact request
+python -m jev4net run --task te_paths --model typesafe/jev-1.14 --n 5                     # one task
 ```
 
 ### Full sweep (17 models)
 
 ```bash
-python -m optbench label --time-limit 60                 # MILP pool + solver runtimes (O10/O11); machine-specific
-python -m optbench prepare configs/optimization.yaml     # instances, exact optima, baselines (CPU only)
-python -m optbench estimate configs/optimization.yaml    # calls, tokens and cost before spending anything
-python -m optbench check configs/optimization.yaml       # which question types each model answers
-python -m optbench sweep configs/optimization.yaml       # resumable; --only REGEX, --models ..., --limit N
+python -m jev4net label --time-limit 60                 # MILP pool + solver runtimes (O10/O11); machine-specific
+python -m jev4net prepare configs/optimization.yaml     # instances, exact optima, baselines (CPU only)
+python -m jev4net estimate configs/optimization.yaml    # calls, tokens and cost before spending anything
+python -m jev4net check configs/optimization.yaml       # which question types each model answers
+python -m jev4net sweep configs/optimization.yaml       # resumable; --only REGEX, --models ..., --limit N
 ```
 
 Models that only answer yes/no questions (found by `check`, e.g. `respan/*`) are run automatically with
@@ -154,4 +154,4 @@ it in `problems/__init__.py`, and add an oracle/greedy test to `tests/`.
 
 They are added to `problem_characteristics.csv`. `departure_cost.txt` holds the Spearman checks used in
 the paper, and `table_characteristics.tex` holds the rows of the characteristics table. Set
-`OPTBENCH_KAPPA_ALTS=k` to sample k alternatives per step instead of using all of them.
+`JEV4NET_KAPPA_ALTS=k` to sample k alternatives per step instead of using all of them.
