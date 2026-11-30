@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 36.738, "bound": 36.738, "seconds": 0.0047, "solution": ["NewYork", "NewYork", "NewYork", "Chicago", "Chicago", "Chicago"]}, "baselines": {"greedy": 66.337, "random": 80.2752, "random_feasible_rate": 1.0, "greedy_beam3": 36.738, "nearest": 36.738}, "best_known": 36.738, "optimal": true, "instance_hash": "7dd8f44e6589"}

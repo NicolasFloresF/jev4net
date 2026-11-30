@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 6.081, "bound": 6.0809999999999995, "seconds": 0.0047, "solution": ["Southport", "Bristol", "Southport", "Leeds", "Leeds", "Leeds"]}, "baselines": {"greedy": 6.166, "random": 78.68199999999999, "random_feasible_rate": 1.0, "greedy_beam3": 6.166, "nearest": 63.305}, "best_known": 6.081, "optimal": true, "instance_hash": "6ac8842d6737"}

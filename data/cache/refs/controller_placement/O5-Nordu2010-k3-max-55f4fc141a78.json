@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 34.182, "bound": 34.182, "seconds": 0.0434, "solution": ["ICELINKGreenla", "London2", "Stockholm"]}, "baselines": {"greedy": 36.763, "random": 48.0468, "random_feasible_rate": 1.0, "greedy_beam3": 36.763, "farthest_first": 42.091, "highest_degree": 36.763}, "best_known": 34.182, "optimal": true, "instance_hash": "55f4fc141a78"}

@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 0.864, "bound": 0.8639432244126081, "seconds": 0.1687, "solution": ["Madison", "EauClaire", "GreenBay"]}, "baselines": {"greedy": 0.864, "random": 1.2562, "random_feasible_rate": 1.0, "greedy_beam3": 1.177, "farthest_first": 0.864, "highest_degree": 1.984}, "best_known": 0.864, "optimal": true, "instance_hash": "34758f0c3eb6"}

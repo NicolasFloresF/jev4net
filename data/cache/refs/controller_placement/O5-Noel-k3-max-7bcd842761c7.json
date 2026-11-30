@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 1.159, "bound": 1.1589999999999987, "seconds": 0.3607, "solution": ["Lewiston", "Yakima", "Tacoma"]}, "baselines": {"greedy": 1.739, "random": 2.1102, "random_feasible_rate": 1.0, "greedy_beam3": 1.723, "farthest_first": 1.723, "highest_degree": 1.169}, "best_known": 1.159, "optimal": true, "instance_hash": "7bcd842761c7"}

@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 1.678, "bound": 1.6780000000000002, "seconds": 1.2336, "solution": ["Lafayette", "CollegeStation", "Shreveport"]}, "baselines": {"greedy": 2.615, "random": 3.1148, "random_feasible_rate": 1.0, "greedy_beam3": 2.471, "farthest_first": 2.367, "highest_degree": 3.535}, "best_known": 1.678, "optimal": true, "instance_hash": "eae2efeced13"}

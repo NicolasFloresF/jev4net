@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 6.893, "bound": 6.893, "seconds": 0.3369, "solution": ["Chicago", "Sacramento", "Denver"]}, "baselines": {"greedy": 6.893, "random": 14.7606, "random_feasible_rate": 1.0, "greedy_beam3": 7.209, "farthest_first": 9.458, "highest_degree": 8.651}, "best_known": 6.893, "optimal": true, "instance_hash": "b319ba17ad17"}

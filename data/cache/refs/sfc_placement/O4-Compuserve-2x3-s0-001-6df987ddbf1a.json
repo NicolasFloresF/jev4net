@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 178.901, "bound": 178.901, "seconds": 0.4072, "solution": ["1", "1", "Columbus", "Columbus", "LosAngeles", "LosAngeles"]}, "baselines": {"greedy": 258.516, "random": 261.24580000000003, "random_feasible_rate": 1.0, "greedy_beam3": 191.359, "nearest": 191.359}, "best_known": 178.901, "optimal": true, "instance_hash": "6df987ddbf1a"}

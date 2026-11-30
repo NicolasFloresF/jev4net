@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 120.614, "bound": 120.614, "seconds": 0.0056, "solution": ["Dallas", "Dallas", "Dallas", "Atlanta", "Atlanta", "Houston"]}, "baselines": {"greedy": 120.614, "random": 164.0824, "random_feasible_rate": 1.0, "greedy_beam3": 120.614, "nearest": 125.87}, "best_known": 120.614, "optimal": true, "instance_hash": "f08626e3adb6"}

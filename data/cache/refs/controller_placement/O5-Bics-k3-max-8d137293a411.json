@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 7.416, "bound": 7.416000000000002, "seconds": 0.4613, "solution": ["Budapest", "Lisbon", "Basel"]}, "baselines": {"greedy": 9.53, "random": 10.525, "random_feasible_rate": 1.0, "greedy_beam3": 7.517, "farthest_first": 8.17, "highest_degree": 9.85}, "best_known": 7.416, "optimal": true, "instance_hash": "8d137293a411"}

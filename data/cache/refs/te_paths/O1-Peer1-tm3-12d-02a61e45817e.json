@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 0.9854, "bound": 0.9853999999999998, "seconds": 0.1412, "solution": [3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 3, 1]}, "baselines": {"greedy": 1.2312, "random": 2.168, "random_feasible_rate": 1.0, "greedy_beam3": 1.0267, "shortest_path": 1.9422, "lp_bound": 0.9000499999999999}, "best_known": 0.9854, "optimal": true, "instance_hash": "02a61e45817e"}

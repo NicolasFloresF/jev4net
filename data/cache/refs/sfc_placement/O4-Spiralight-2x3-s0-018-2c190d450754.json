@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 3.971, "bound": 3.971, "seconds": 0.0041, "solution": ["Janesville", "Janesville", "Janesville", "Rockford", "Rockford", "Rockford"]}, "baselines": {"greedy": 4.886, "random": 5.7086, "random_feasible_rate": 1.0, "greedy_beam3": 3.971, "nearest": 3.971}, "best_known": 3.971, "optimal": true, "instance_hash": "2c190d450754"}

@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 121.925, "bound": 121.92500000000001, "seconds": 0.0035, "solution": ["Helsinki", "Helsinki", "Helsinki", "Oslo", "Oslo", "Oslo"]}, "baselines": {"greedy": 123.811, "random": 131.6714, "random_feasible_rate": 1.0, "greedy_beam3": 123.811, "nearest": 123.811}, "best_known": 121.925, "optimal": true, "instance_hash": "19907e678c7c"}

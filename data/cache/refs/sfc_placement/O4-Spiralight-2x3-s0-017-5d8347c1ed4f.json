@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 1.785, "bound": 1.785, "seconds": 0.0044, "solution": ["GreenBay", "GreenBay", "FonDuLac", "GreenBay", "GreenBay", "GreenBay"]}, "baselines": {"greedy": 1.785, "random": 2.9802, "random_feasible_rate": 1.0, "greedy_beam3": 1.785, "nearest": 1.785}, "best_known": 1.785, "optimal": true, "instance_hash": "5d8347c1ed4f"}

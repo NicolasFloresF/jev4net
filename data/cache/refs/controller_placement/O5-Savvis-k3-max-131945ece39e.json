@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 6.395, "bound": 6.395000000000005, "seconds": 0.1396, "solution": ["Atlanta", "SanFrancisco", "StLouis"]}, "baselines": {"greedy": 11.774, "random": 11.5452, "random_feasible_rate": 1.0, "greedy_beam3": 6.395, "farthest_first": 8.516, "highest_degree": 9.838}, "best_known": 6.395, "optimal": true, "instance_hash": "131945ece39e"}

@@ -1,0 +1,38 @@
+# Offline smoke test: every problem, mode and variant with the mock models (no API key, no cost).
+#
+#   python -m optbench sweep configs/smoke.yaml
+#
+# mock/oracle must reach (about) zero gap, mock/greedy must equal classical:greedy, and
+# mock/random must sit near classical:random — that validates generators, references and scorers.
+
+defaults:
+  seed: 0
+  n: 3
+  time_limit_s: 60
+  concurrency: 4
+  parallel_models: 3
+  out: runs/smoke
+
+api: decisions
+
+models:
+  - mock/oracle
+  - mock/greedy
+  - mock/random
+  - mock/noisy-0.3
+
+tasks:
+  - {name: te_paths, args: {n_demands: 12, max_nodes: 16}, mode: [constructive, selection], encoding: [raw, assisted], decoding: [argmax, "beam:3"]}
+  - {name: link_sleeping, args: {max_nodes: 13}, mode: [constructive, selection], encoding: [raw, assisted]}
+  - {name: vm_placement, args: {n_vms: 20}, mode: [constructive, selection], encoding: [raw, assisted]}
+  - {name: sfc_placement, args: {n_chains: 3, max_nodes: 16}, mode: [constructive, selection], encoding: [raw, assisted]}
+  - {name: controller_placement, args: {k: 3, max_nodes: 25}, sizes: [{label: avg, objective: avg}, {label: max, objective: max}], mode: [constructive, selection]}
+  - {name: channel_assignment, args: {n_aps: 12}, mode: [constructive, selection]}
+  - {name: edge_offloading, args: {n_tasks: 20}, mode: [constructive, selection]}
+  - {name: leo_association, args: {n_users: 3, n_epochs: 8}, mode: [constructive, selection]}
+  - {name: design_selection, args: {max_nodes: 11}, encoding: [raw, assisted]}
+  - {name: design_feasibility, args: {max_nodes: 11}, n: 6, encoding: [raw, assisted], shots: [0, 4]}
+  # O10/O11 use the bundled quick labels (5 s limit, testing only); real runs use `optbench label`
+  - {name: solver_selection, n: 10, args: {labels: data/portfolio_test/labels.jsonl}, encoding: [features, described], shots: [0, 5]}
+  - {name: hardness, n: 10, args: {labels: data/portfolio_test/labels.jsonl}, sizes: [{label: ordinal, question: ordinal}, {label: binary, question: binary}]}
+  - {name: aslib_selection, n: 10, args: {scenario: MIP-2016}, shots: [0, 5]}

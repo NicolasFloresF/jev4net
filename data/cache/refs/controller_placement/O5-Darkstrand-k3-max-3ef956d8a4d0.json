@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 8.62, "bound": 8.62, "seconds": 0.9751, "solution": ["SanAntonio", "Raleigh", "Seattle"]}, "baselines": {"greedy": 12.205, "random": 15.2874, "random_feasible_rate": 1.0, "greedy_beam3": 11.094, "farthest_first": 8.911, "highest_degree": 14.244}, "best_known": 8.62, "optimal": true, "instance_hash": "3ef956d8a4d0"}

@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 2.748, "bound": 2.7479999999999998, "seconds": 0.325, "solution": ["Semarang", "NusaDua", "Bakauhuni"]}, "baselines": {"greedy": 5.125, "random": 60.0754, "random_feasible_rate": 1.0, "greedy_beam3": 4.975, "farthest_first": 5.125, "highest_degree": 59.991}, "best_known": 2.748, "optimal": true, "instance_hash": "e9071452f0c2"}

@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 57.684, "bound": 57.684000000000005, "seconds": 0.6933, "solution": ["MMU", "SouthPoPUTM", "EastCoastPoPUM"]}, "baselines": {"greedy": 57.734, "random": 59.3814, "random_feasible_rate": 1.0, "greedy_beam3": 57.684, "farthest_first": 58.479, "highest_degree": 59.105}, "best_known": 57.684, "optimal": true, "instance_hash": "d9f361ee4ae2"}

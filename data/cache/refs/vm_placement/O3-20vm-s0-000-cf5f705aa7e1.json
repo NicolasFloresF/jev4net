@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 7.0, "bound": 7.0, "seconds": 0.0152, "solution": [0, 1, 2, 2, 4, 5, 0, 2, 3, 0, 2, 3, 1, 0, 1, 0, 1, 6, 1, 5]}, "baselines": {"greedy": 7.0, "random": 8.6, "random_feasible_rate": 1.0, "greedy_beam3": 7.0, "first_fit": 7.0, "ffd_offline": 7.0, "lower_bound": 7.0}, "best_known": 7.0, "optimal": true, "instance_hash": "cf5f705aa7e1"}

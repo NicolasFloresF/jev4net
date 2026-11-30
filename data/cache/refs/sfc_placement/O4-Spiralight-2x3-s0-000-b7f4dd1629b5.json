@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 6.072, "bound": 6.071999999999999, "seconds": 0.0261, "solution": ["Janesville", "Janesville", "Janesville", "Wausau", "Wausau", "EauClaire"]}, "baselines": {"greedy": 8.804, "random": 11.4702, "random_feasible_rate": 1.0, "greedy_beam3": 6.072, "nearest": 8.804}, "best_known": 6.072, "optimal": true, "instance_hash": "b7f4dd1629b5"}

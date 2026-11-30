@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 10.219, "bound": 10.218999999999996, "seconds": 0.8363, "solution": ["Brisbane2", "Perth2", "AliceSprings"]}, "baselines": {"greedy": 13.091, "random": 14.7286, "random_feasible_rate": 1.0, "greedy_beam3": 10.72, "farthest_first": 13.987, "highest_degree": 13.091}, "best_known": 10.219, "optimal": true, "instance_hash": "6d81f887c264"}

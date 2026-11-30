@@ -1,0 +1,171 @@
+# Optimization track: decision models on network & infrastructure optimization problems.
+#
+#   python -m optbench label --time-limit 60          # once: MILP pool + solver runtimes (O10/O11)
+#   python -m optbench prepare configs/optimization.yaml   # once: instances, exact optima, baselines
+#   python -m optbench estimate configs/optimization.yaml  # calls / tokens / cost before spending
+#   python -m optbench check configs/optimization.yaml     # which question types each model answers
+#   python -m optbench sweep configs/optimization.yaml     # everything; resumable
+#   python -m optbench report runs/optimization            # tables + figures (also run by sweep)
+#
+# Variation axes
+#   mode      constructive (one decision per step) | selection (best of K) | meta (one decision)
+#   encoding  raw (state only) | assisted (per option: the immediate consequences, precomputed)
+#             meta: features | described (adds family + generator setting) | raw/assisted (O9b)
+#   decoding  argmax | beam:3 (beam guided by the model's probabilities)
+#   sizes     instance-size grid (labelled), for the scaling figure
+#   shots     in-context solved examples (meta tasks)
+#
+# Two blocks per problem: the "core" grid (medium size, all encodings/decodings, both modes) and a
+# "scaling" grid (raw + argmax only, small/medium/large), so the expensive cross-product is not
+# multiplied by the size axis.
+
+defaults:
+  seed: 0
+  n: 20                  # instances per task variant
+  time_limit_s: 120      # exact reference MILP
+  beams: [3]             # classical beam widths for the greedy_beam baselines
+  concurrency: 8         # requests in flight per model
+  parallel_models: 4
+  out: runs/optimization
+
+api: decisions
+
+models:
+  - typesafe/jev-1.14
+  - nace-ai/drex-v1.5
+  - openai/gpt-6-luna-decisions
+  - cloudflare/clef
+  - inception/mercury-decide
+  - nace-ai/drex-v2.0
+  - perplexity/pplx-decider-v1.2
+  - liquid/d1
+  - cloudflare/clef-flash
+  - jaredpalmer/kev-4b
+  - microsoft/microsoft-decision-1
+  - liquid/d1-ultra
+  - inception/mercury-decide:free
+  - perplexity/pplx-decider-flash-v1.2
+  - respan/span-02
+  - cloudflare/clef-omni
+  - upstage/solar-decide
+
+# USD per million input tokens, for `estimate` (default: Jev's rate from OpenRouter's tutorial).
+prices_usd_per_m_input: {}
+
+tasks:
+  # ------------------------------------------------------------------ O1 TE path assignment
+  - name: te_paths
+    args: {n_demands: 20, max_nodes: 30, k: 4, target_mlu: 0.9}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+  - name: te_paths
+    sizes:
+      - {label: small, n_demands: 10, max_nodes: 20}
+      - {label: medium, n_demands: 20, max_nodes: 30}
+      - {label: large, n_demands: 40, max_nodes: 40}
+
+  # ------------------------------------------------------------------ O2 link sleeping
+  - name: link_sleeping
+    args: {max_nodes: 16, load_level: 0.3, threshold: 0.7}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+  - name: link_sleeping
+    sizes:
+      - {label: small, max_nodes: 12}
+      - {label: medium, max_nodes: 16}
+      - {label: large, max_nodes: 20, min_nodes: 16}
+
+  # ------------------------------------------------------------------ O3 VM placement
+  - name: vm_placement
+    args: {n_vms: 30, host_cpu: 32, host_mem: 128}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+  - name: vm_placement
+    sizes:
+      - {label: small, n_vms: 15}
+      - {label: medium, n_vms: 30}
+      - {label: large, n_vms: 60}
+
+  # ------------------------------------------------------------------ O4 SFC placement
+  - name: sfc_placement
+    args: {n_chains: 4, chain_len: 3, max_nodes: 20}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+  - name: sfc_placement
+    sizes:
+      - {label: small, n_chains: 2, max_nodes: 15}
+      - {label: medium, n_chains: 4, max_nodes: 20}
+      - {label: large, n_chains: 8, max_nodes: 30}
+
+  # ------------------------------------------------------------------ O5 controller placement
+  - name: controller_placement
+    args: {k: 3, max_nodes: 40, min_nodes: 15}
+    sizes:
+      - {label: k-median, objective: avg}
+      - {label: k-center, objective: max}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+
+  # ------------------------------------------------------------------ O6 channel assignment
+  - name: channel_assignment
+    sizes:
+      - {label: 2.4GHz, band: 2.4ghz, n_aps: 20}
+      - {label: 5GHz, band: 5ghz, n_aps: 30}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+
+  # ------------------------------------------------------------------ O7 edge offloading
+  - name: edge_offloading
+    args: {n_tasks: 40}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+  - name: edge_offloading
+    sizes:
+      - {label: small, n_tasks: 20}
+      - {label: medium, n_tasks: 40}
+      - {label: large, n_tasks: 80}
+
+  # ------------------------------------------------------------------ O8 LEO association
+  - name: leo_association
+    n: 10
+    args: {n_users: 4, n_epochs: 15, sat_capacity: 2}
+    mode: [constructive, selection]
+    encoding: [raw, assisted]
+    decoding: [argmax, "beam:3"]
+
+  # ------------------------------------------------------------------ O9 network design
+  - name: design_selection
+    args: {max_nodes: 14}
+    k: 5
+    encoding: [raw, assisted]
+  - name: design_feasibility
+    n: 60
+    args: {max_nodes: 14}
+    encoding: [raw, assisted]
+    shots: [0, 6]
+
+  # ------------------------------------------------------------------ O10 / O11 (needs `optbench label`)
+  - name: solver_selection
+    n: 60
+    encoding: [features, described]
+    shots: [0, 8]
+  - name: hardness
+    n: 60
+    encoding: [features, described]
+    sizes:
+      - {label: ordinal, question: ordinal}
+      - {label: binary, question: binary}
+    shots: [0, 8]
+  - name: aslib_selection
+    n: 60
+    sizes:
+      - {label: MIP-2016, scenario: MIP-2016}
+      - {label: SAT11-INDU, scenario: SAT11-INDU}
+    shots: [0, 8]

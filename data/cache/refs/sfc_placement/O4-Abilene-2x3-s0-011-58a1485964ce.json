@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 13.618, "bound": 13.617999999999999, "seconds": 0.0045, "solution": ["KansasCity", "KansasCity", "KansasCity", "Chicago", "Chicago", "Chicago"]}, "baselines": {"greedy": 13.618, "random": 70.8714, "random_feasible_rate": 1.0, "greedy_beam3": 13.618, "nearest": 23.558}, "best_known": 13.618, "optimal": true, "instance_hash": "58a1485964ce"}

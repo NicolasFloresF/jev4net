@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jev4net"
+version = "1.0.0"
+description = "Benchmark of System-1 decision models on network optimization problems (code of the jev4net paper)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "ortools>=9.10",
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+tle = ["sgp4>=2.23"]  # only for real TLEs in O8
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+optbench = "optbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["optbench*"]
+
+[tool.ruff]
+line-length = 120

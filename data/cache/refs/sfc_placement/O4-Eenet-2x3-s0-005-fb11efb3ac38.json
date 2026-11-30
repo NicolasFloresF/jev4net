@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 2.169, "bound": 2.169, "seconds": 0.0047, "solution": ["Jogeva", "Jogeva", "Rakvere", "Jogeva", "Viljandi", "Viljandi"]}, "baselines": {"greedy": 4.543, "random": 6.213, "random_feasible_rate": 1.0, "greedy_beam3": 2.169, "nearest": 3.831}, "best_known": 2.169, "optimal": true, "instance_hash": "fb11efb3ac38"}

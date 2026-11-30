@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 5.33, "bound": 5.33, "seconds": 0.0044, "solution": ["Rockford", "Rockford", "Rockford", "Minneaopolis", "Minneaopolis", "Minneaopolis"]}, "baselines": {"greedy": 6.505, "random": 10.494800000000001, "random_feasible_rate": 1.0, "greedy_beam3": 5.33, "nearest": 6.505}, "best_known": 5.33, "optimal": true, "instance_hash": "0629703a2cff"}

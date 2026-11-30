@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 6.081, "bound": 6.081, "seconds": 0.0043, "solution": ["Birmingham", "Birmingham", "Birmingham", "Bracewell", "Liverpool", "Liverpool"]}, "baselines": {"greedy": 6.901, "random": 8.2386, "random_feasible_rate": 1.0, "greedy_beam3": 6.081, "nearest": 6.081}, "best_known": 6.081, "optimal": true, "instance_hash": "56759ef16a65"}

@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 9.913, "bound": 9.913000000000007, "seconds": 0.2843, "solution": ["Greensboro", "SanFrancisco", "Hawaii"]}, "baselines": {"greedy": 13.597, "random": 31.8084, "random_feasible_rate": 1.0, "greedy_beam3": 10.154, "farthest_first": 13.602, "highest_degree": 33.811}, "best_known": 9.913, "optimal": true, "instance_hash": "d62eee86212e"}

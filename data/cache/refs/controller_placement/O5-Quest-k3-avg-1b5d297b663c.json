@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 9.71515, "bound": 9.715150000000001, "seconds": 0.0097, "solution": ["Sydney1", "Hawaii1", "HongKong"]}, "baselines": {"greedy": 12.3274, "random": 19.79692, "random_feasible_rate": 1.0, "greedy_beam3": 9.71515, "farthest_first": 16.0586, "highest_degree": 18.80125}, "best_known": 9.71515, "optimal": true, "instance_hash": "1b5d297b663c"}

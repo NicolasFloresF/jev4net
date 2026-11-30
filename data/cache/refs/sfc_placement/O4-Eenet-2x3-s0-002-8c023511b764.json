@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 4.883, "bound": 4.883, "seconds": 0.097, "solution": ["Haapsald", "Turi", "Turi", "Narva", "Narva", "Narva"]}, "baselines": {"greedy": 6.755, "random": 8.165000000000001, "random_feasible_rate": 1.0, "greedy_beam3": 5.761, "nearest": 6.755}, "best_known": 4.883, "optimal": true, "instance_hash": "8c023511b764"}

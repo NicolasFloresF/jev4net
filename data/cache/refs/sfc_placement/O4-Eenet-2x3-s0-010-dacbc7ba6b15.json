@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 4.534, "bound": 4.534, "seconds": 0.0051, "solution": ["Paide", "Narva", "Narva", "Paide", "Paide", "Parnu"]}, "baselines": {"greedy": 7.656, "random": 144.7748, "random_feasible_rate": 1.0, "greedy_beam3": 5.712, "nearest": 7.656}, "best_known": 4.534, "optimal": true, "instance_hash": "dacbc7ba6b15"}

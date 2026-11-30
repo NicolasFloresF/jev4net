@@ -1,0 +1,1 @@
+{"exact": {"status": "optimal", "value": 5.399, "bound": 5.399, "seconds": 0.0069, "solution": ["Wausau", "Rockford", "Rockford", "GreenBay", "Wausau", "BeaverDam"]}, "baselines": {"greedy": 8.945, "random": 11.0882, "random_feasible_rate": 1.0, "greedy_beam3": 6.838, "nearest": 8.945}, "best_known": 5.399, "optimal": true, "instance_hash": "062372cb91cf"}
